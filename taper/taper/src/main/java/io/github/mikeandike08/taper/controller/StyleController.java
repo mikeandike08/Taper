@@ -1,0 +1,42 @@
+package io.github.mikeandike08.taper.controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import io.github.mikeandike08.taper.model.PageResult;
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+
+import org.springframework.web.bind.annotation.RequestParam;
+import io.github.mikeandike08.taper.service.StyleService;
+import io.github.mikeandike08.taper.model.Style;
+
+@RestController
+@RequestMapping(value="/styles", produces=MediaType.APPLICATION_JSON_VALUE) 
+public class StyleController {
+    private final StyleService styleService;
+
+    public StyleController(StyleService styleService){
+        this.styleService = styleService;
+    }
+    
+    /**
+     * Gets a list of all styles
+     * @param page @defaultValue = 0
+     * @param size @defaultValue = 10
+     * @return A PageResult object containing list of styles.
+     */
+    @Operation (
+        summary="Gets a list of all the styles available",
+        description = "Returns styles sorted by id ascending."
+    )
+    @GetMapping
+    public PageResult<String> getAllStyles(
+        @RequestParam(defaultValue = "0") @Min(0) int page,
+        @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size
+    ) {
+        return styleService.getAllStyles(page, size);
+    }
+}
