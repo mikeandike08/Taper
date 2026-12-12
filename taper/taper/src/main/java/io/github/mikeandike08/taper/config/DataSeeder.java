@@ -43,8 +43,6 @@ public class DataSeeder implements CommandLineRunner {
         
         Style midFade = new Style("mid fade");
 
-        Style upperFade = new Style("Fade"); // See how we handle different cases
-
         Style braids = new Style("braids");
 
         Style longHair = new Style("long hair");
@@ -61,7 +59,7 @@ public class DataSeeder implements CommandLineRunner {
 
         Style scissor = new Style("scissor");
 
-        styleRepository.saveAll(List.of(fade, lowFade, midFade, upperFade, braids, longHair, texture, beard, buzz, taper, lineup, curly, scissor));
+        styleRepository.saveAll(List.of(fade, lowFade, midFade, braids, longHair, texture, beard, buzz, taper, lineup, curly, scissor));
 
         // --------- BARBER SEEDING ----------
 

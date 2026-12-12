@@ -33,4 +33,39 @@ public class StyleService {
         // Return a sublist of the filtered list, with the total
         return new PageResult<>(result.getContent(), result.getTotalElements());
     }
+
+    /**
+     * Add styles to the database, if it already exists, throw a 409
+     */
+    public void addStyle(String style){
+        String name = style.trim().toLowerCase(); // Normalize the name
+
+        // Check if the name is empty, or contains number
+        if (name.isEmpty()){
+            throw new InvalidParameterException("style must have a value");
+        }
+        if (containsNumber(name)) {
+            throw new InvalidParameterException("style must not contain a number");
+        }
+
+        // Should we check if the style is already in styles in backend or frontend?
+        // Columns are already locked at the database level (unique = true)
+        // But we need to check here as well,
+        // so catch DataIntegrity Exceptions in GlobalExceptionHandler, and throw a 409
+
+        // Create a new style
+        Style newStyle = new Style(name);
+
+        // Add it to our database
+        styleRepository.save(newStyle);
+    }
+
+    /**
+     * Checks if a string is a valid number or not.
+     * @param str (String)
+     * @return Boolean
+     */
+    private static boolean containsNumber(String str) {
+        return str.chars().anyMatch(Character::isDigit);
+    }
 }

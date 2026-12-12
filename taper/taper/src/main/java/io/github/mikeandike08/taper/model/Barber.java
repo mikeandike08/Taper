@@ -2,7 +2,6 @@ package io.github.mikeandike08.taper.model;
 import java.util.HashSet;
 import java.util.Set;
 
-import io.github.mikeandike08.taper.model.Style;
 import io.github.mikeandike08.taper.dto.AddressDTO;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

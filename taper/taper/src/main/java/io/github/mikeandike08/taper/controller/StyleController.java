@@ -1,17 +1,19 @@
 package io.github.mikeandike08.taper.controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 import io.github.mikeandike08.taper.model.PageResult;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestParam;
+
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 
-import org.springframework.web.bind.annotation.RequestParam;
 import io.github.mikeandike08.taper.service.StyleService;
-import io.github.mikeandike08.taper.model.Style;
 
 @RestController
 @RequestMapping(value="/styles", produces=MediaType.APPLICATION_JSON_VALUE) 
@@ -38,5 +40,14 @@ public class StyleController {
         @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size
     ) {
         return styleService.getAllStyles(page, size);
+    }
+
+    @Operation(
+        summary="Adds a style to the database"
+    )
+    @PostMapping(value="/add/{style}")
+    public ResponseEntity<Void> addStyle(@RequestParam String style) {
+        styleService.addStyle(style);
+        return ResponseEntity.ok().build();
     }
 }

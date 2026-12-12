@@ -18,7 +18,7 @@ public class Style {
     protected Style(){}
 
     public Style(String name){
-        this.name = name;
+        this.name = name.trim().toLowerCase();
     }
 
     public String getName(){

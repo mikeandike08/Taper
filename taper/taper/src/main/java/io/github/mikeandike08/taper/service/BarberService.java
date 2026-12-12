@@ -23,9 +23,9 @@ public class BarberService {
 
     /**
      * Returns all barbers, optionally filter by style
-     * @ Param page (int) @default value = 0
-     * @ Param size (int) @default value = 10
-     * @ Param spec (Specification<Barber>) A Predicate for Barber 
+     * @param page (int) @default value = 0
+     * @param size (int) @default value = 10
+     * @param spec (Specification<Barber>) A Predicate for Barber 
      */
     public PageResult<Barber> getBarbers(int page, int size, Specification<Barber> spec){
         // Validate the parameters
