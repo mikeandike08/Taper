@@ -55,7 +55,7 @@ public class StyleController {
     content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
     )
     @PostMapping(value="/add")
-    public ResponseEntity<Void> addStyle(@RequestParam String style) {
+    public ResponseEntity<Void> addStyle(@RequestParam @Max(1000) String style) {
         styleService.addStyle(style);
         return ResponseEntity.ok().build();
     }

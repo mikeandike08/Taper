@@ -14,6 +14,10 @@ import io.github.mikeandike08.taper.repository.StyleRepository;
 public class StyleService {
     private final StyleRepository styleRepository;
 
+    // The max amount of characters you can put into a /add endpoint
+    // max is 1000 characters.
+    private final long MAX_CHAR_LENGTH = 1000;
+
     public StyleService(StyleRepository styleRepository){
         this.styleRepository = styleRepository;
     }
@@ -41,10 +45,13 @@ public class StyleService {
 
         // Check if the name is empty, or contains number
         if (name.isEmpty()){
-            throw new InvalidParameterException("style must have a value");
+            throw new InvalidParameterException("Style must have a value");
         }
         if (containsNumber(name)) {
-            throw new InvalidParameterException("style must not contain a number");
+            throw new InvalidParameterException("Style must not contain a number");
+        }
+        if (name.length() >= MAX_CHAR_LENGTH) {
+            throw new InvalidParameterException("Style name exceeds the " + MAX_CHAR_LENGTH + " character limit");
         }
 
         // Should we check if the style is already in styles in backend or frontend?
