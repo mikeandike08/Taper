@@ -67,14 +67,14 @@ Interactive docs are available while the API is running:
 
 | Method | Path | Description |
 | --- | --- | --- |
-| `GET` | `/barbers` | Paginated list of barbers, sorted by `id` ascending. Optional `styles` filter. |
+| `GET` | `/barbers` | Paginated list of barbers, sorted by `id` ascending. Optional `style` filter. |
 | `GET` | `/barbers/{id}` | A single barber's profile. |
-| `GET` | `/styles` | Paginated list of available style names. |
-| `POST` | `/styles/add/{style}?style=<name>` | Adds a style to the catalog. |
+| `GET` | `/styles` | Paginated list of available style names, sorted alphabetically. |
+| `POST` | `/styles/add/{style}` | Adds a style to the catalog. |
 
 ### Pagination
 
-List endpoints take `page` (default `0`, min `0`) and `size` (default `10`, min `1`, max `100`). Pages past the end return `200` with an empty `items` array.
+List endpoints take `page` (default `0`, min `0`) and `size` (min `1`, max `100`). `size` defaults to `10` for `/barbers` and `20` for `/styles`. Pages past the end return `200` with an empty `items` array.
 
 ```json
 {
@@ -89,12 +89,20 @@ List endpoints take `page` (default `0`, min `0`) and `size` (default `10`, min 
 ### Filtering barbers by style
 
 ```
-GET /barbers?styles=fade
-GET /barbers?styles=fade&styles=curly
-GET /barbers?styles=fade,curly
+GET /barbers?style=fade
+GET /barbers?style=fade&style=curly
+GET /barbers?style=fade,curly
 ```
 
-A barber matches if they have **any** of the requested styles. `totalItems` and `totalPages` reflect the filtered results. Style names are stored lowercase, and matching is currently case-sensitive.
+A barber matches if they have **any** of the requested styles. `totalItems` and `totalPages` reflect the filtered results. Matching is case-insensitive: `?style=Fade` and `?style=fade` return the same barbers. A style nobody has returns `200` with an empty `items` array.
+
+### Adding a style
+
+```
+POST /styles/add/mullet
+```
+
+Names are trimmed and stored lowercase. Returns `200` on success, `400` if the name is blank or contains a number, and `409` if the style already exists.
 
 ### Barber shape
 
