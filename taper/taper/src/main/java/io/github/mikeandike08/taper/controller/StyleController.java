@@ -2,6 +2,7 @@ package io.github.mikeandike08.taper.controller;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -40,11 +41,12 @@ public class StyleController {
         return styleService.getAllStyles(page, size);
     }
 
+    // We will want to validate this later on, so nobody that doesnt have access can just add a style.
     @Operation(
         summary="Adds a style to the database"
     )
     @PostMapping(value="/add/{style}")
-    public ResponseEntity<Void> addStyle(@RequestParam String style) {
+    public ResponseEntity<Void> addStyle(@PathVariable String style) {
         styleService.addStyle(style);
         return ResponseEntity.ok().build();
     }
