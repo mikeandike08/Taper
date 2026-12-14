@@ -25,7 +25,7 @@ public class StyleService {
         if (size <= 0)
             throw new InvalidParameterException("Size must be greater than 0");
 
-        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "id"));
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "name"));
         Page<String> result = styleRepository.findAll(pageable).map(Style::getName); // Only get the name of the style
 
         // Return a sublist of the filtered list, with the total
