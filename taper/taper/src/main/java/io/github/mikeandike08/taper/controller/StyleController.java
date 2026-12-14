@@ -35,7 +35,7 @@ public class StyleController {
      */
     @Operation (
         summary="Gets a list of all the styles available",
-        description = "Returns styles sorted by id ascending."
+        description = "Returns styles sorted by name ascending."
     )
     @GetMapping
     public ListResponse<String> getAllStyles(
