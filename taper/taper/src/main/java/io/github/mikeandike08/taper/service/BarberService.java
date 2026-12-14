@@ -3,6 +3,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import io.github.mikeandike08.taper.exceptions.InvalidParameterException;
@@ -10,8 +11,6 @@ import io.github.mikeandike08.taper.exceptions.ResourceNotFoundException;
 import io.github.mikeandike08.taper.model.Barber;
 import io.github.mikeandike08.taper.model.PageResult;
 import io.github.mikeandike08.taper.repository.BarberRepository;
-
-import org.springframework.data.jpa.domain.Specification;
 
 @Service
 public class BarberService {

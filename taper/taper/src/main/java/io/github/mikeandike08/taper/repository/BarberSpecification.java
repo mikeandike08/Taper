@@ -17,6 +17,8 @@ public class BarberSpecification {
             if (styles == null || styles.isEmpty()) {
                 return null;
             }
+            // Normalize the style to make it case-insensitive
+            styles.replaceAll(String::toLowerCase);
             query.distinct(true);
             return root.join("styles").get("name").in(styles);
         };

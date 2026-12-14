@@ -30,9 +30,10 @@ public class BarberController {
     }
 
     /**
-     * Gets a list of all barbers, can add additional filters if needed.
+     * Gets a list of all barbers, can add additional filters if needed. (case-insensitive)
      * @param page @defaultValue = 0
      * @param size @defaultValue = 10
+     * @param styles List<String>. The list of styles you'd like to filter
      * @return A ListResponse object containing a list of barbers, with the key "items"
      */
     @Operation(
@@ -43,10 +44,10 @@ public class BarberController {
     public ListResponse<BarberSummary> getAllBarbers(
         @RequestParam(defaultValue = "0") @Min(0) int page,
         @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size,
-        @RequestParam(required = false) List<String> styles){
+        @RequestParam(required = false) List<String> style){
 
         // Get our list of barbers
-        Specification<Barber> spec = Specification.where(BarberSpecification.hasStyles(styles));
+        Specification<Barber> spec = Specification.where(BarberSpecification.hasStyles(style));
         PageResult<Barber> barbers = barberService.getBarbers(page, size, spec);
 
         // Convert to our BarberSummary DTO
