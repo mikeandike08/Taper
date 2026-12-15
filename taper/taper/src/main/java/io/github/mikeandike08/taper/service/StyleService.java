@@ -1,4 +1,5 @@
 package io.github.mikeandike08.taper.service;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -6,6 +7,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import io.github.mikeandike08.taper.dto.ListResponse;
+import io.github.mikeandike08.taper.dto.StyleInfo;
 import io.github.mikeandike08.taper.exceptions.InvalidParameterException;
 import io.github.mikeandike08.taper.model.Style;
 import io.github.mikeandike08.taper.repository.StyleRepository;
@@ -22,7 +24,7 @@ public class StyleService {
         this.styleRepository = styleRepository;
     }
 
-    public ListResponse<String> getAllStyles(int page, int size) {
+    public ListResponse<StyleInfo> getAllStyles(int page, int size) {
         // Validate the parameters
         if (page < 0)
             throw new InvalidParameterException("Page must be greater than 0");
@@ -30,11 +32,13 @@ public class StyleService {
             throw new InvalidParameterException("Size must be greater than 0");
 
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "name"));
-        Page<String> result = styleRepository.findAll(pageable).map(Style::getName); // Only get the name of the style
+        Page<StyleInfo> result = styleRepository.findAllStyleCounts(pageable); // Only get the name of the style
+
+        // Convert to ListResponse
+        ListResponse<StyleInfo> styles = ListResponse.of(result.getContent(), page, size, result.getTotalElements());
 
         // Return a sublist of the filtered list, with the total
-        ListResponse<String> res = ListResponse.of(result.getContent(), page, size, result.getTotalElements());
-        return res;
+        return styles;
     }
 
     /**

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import io.github.mikeandike08.taper.dto.ListResponse;
+import io.github.mikeandike08.taper.dto.StyleInfo;
 import io.github.mikeandike08.taper.exceptions.ErrorResponse;
 import io.github.mikeandike08.taper.service.StyleService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -37,7 +38,7 @@ public class StyleController {
         description = "Returns styles sorted by name ascending."
     )
     @GetMapping
-    public ListResponse<String> getAllStyles(
+    public ListResponse<StyleInfo> getAllStyles(
         @RequestParam(defaultValue = "0") @Min(0) int page,
         @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size
     ) {
