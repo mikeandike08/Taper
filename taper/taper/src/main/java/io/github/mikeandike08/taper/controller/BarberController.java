@@ -33,7 +33,7 @@ public class BarberController {
      * Gets a list of all barbers, can add additional filters if needed. (case-insensitive)
      * @param page @defaultValue = 0
      * @param size @defaultValue = 10
-     * @param styles List<String>. The list of styles you'd like to filter
+     * @param style List<String>. The list of styles you'd like to filter
      * @return A ListResponse object containing a list of barbers, with the key "items"
      */
     @Operation(

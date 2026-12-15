@@ -69,8 +69,8 @@ Interactive docs are available while the API is running:
 | --- | --- | --- |
 | `GET` | `/barbers` | Paginated list of barbers, sorted by `id` ascending. Optional `style` filter. |
 | `GET` | `/barbers/{id}` | A single barber's profile. |
-| `GET` | `/styles` | Paginated list of available style names, sorted alphabetically. |
-| `POST` | `/styles/add/{style}` | Adds a style to the catalog. |
+| `GET` | `/styles` | Paginated list of every style in the catalog, with how many barbers have each, sorted alphabetically by name. |
+| `POST` | `/styles/add` | Adds a style to the catalog. Takes a JSON body. |
 
 ### Pagination
 
@@ -96,13 +96,41 @@ GET /barbers?style=fade,curly
 
 A barber matches if they have **any** of the requested styles. `totalItems` and `totalPages` reflect the filtered results. Matching is case-insensitive: `?style=Fade` and `?style=fade` return the same barbers. A style nobody has returns `200` with an empty `items` array.
 
+### Listing styles
+
+`GET /styles` returns the whole catalog, including styles no barber has yet. `barberCount` is how many barbers have that style, and it's `0` for unused ones, so a client can hide or grey them out.
+
+```json
+{
+  "items": [
+    { "name": "beard", "barberCount": 1 },
+    { "name": "buzz", "barberCount": 0 },
+    { "name": "fade", "barberCount": 3 }
+  ],
+  "page": 0,
+  "size": 20,
+  "totalItems": 12,
+  "totalPages": 1
+}
+```
+
 ### Adding a style
 
 ```
-POST /styles/add/mullet
+POST /styles/add
+Content-Type: application/json
+
+{ "name": "mullet" }
 ```
 
-Names are trimmed and stored lowercase. Returns `200` on success, `400` if the name is blank or contains a number, and `409` if the style already exists.
+Names are trimmed and stored lowercase, and must be under 1000 characters after trimming. Returns `200` with an empty body on success.
+
+| Status | When |
+| --- | --- |
+| `400` | Body is missing or isn't valid JSON |
+| `400` | `name` is missing, null or blank (`"name: Name is required"`) |
+| `400` | `name` contains a number, or is 1000 characters or longer |
+| `409` | The style already exists (the comparison ignores case and surrounding spaces) |
 
 ### Barber shape
 
@@ -142,7 +170,7 @@ Errors share one JSON shape, with UTC timestamps:
 
 | Status | When |
 | --- | --- |
-| `400` | Invalid parameter, e.g. `size=0` or a non-numeric id |
+| `400` | Invalid parameter, e.g. `size=0` or a non-numeric id, or a missing, malformed or invalid request body |
 | `404` | Unknown barber id (`"Barber with id 999 not found"`) or unknown route (`"No endpoint at /..."`) |
 | `405` | Unsupported HTTP method; the `Allow` header lists what's supported |
 | `409` | Adding a style that already exists |
