@@ -30,7 +30,7 @@ public class BarberController {
     }
 
     /**
-     * Gets a list of all barbers, can add additional filters if needed. (case-insensitive)
+     * Gets a list of all barbers, can add additional filters by adding styles if needed. (case-insensitive)
      * @param page @defaultValue = 0
      * @param size @defaultValue = 10
      * @param style List<String>. The list of styles you'd like to filter
