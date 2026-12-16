@@ -17,6 +17,7 @@ import io.github.mikeandike08.taper.model.PageResult;
 import io.github.mikeandike08.taper.repository.BarberSpecification;
 import io.github.mikeandike08.taper.service.BarberService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 
@@ -40,6 +41,8 @@ public class BarberController {
         summary="Gets a list of all barbers",
         description = "Returns barbers sorted by id ascending."
     )
+    @Parameter(description = "Filter by style. Returns barbers with ANY of the given styles. "
+        + "Case-insensitive. Repeat the param (?style=fade&style=curly) or use a comma list (?style=fade,curly).")
     @GetMapping
     public ListResponse<BarberSummary> getAllBarbers(
         @RequestParam(defaultValue = "0") @Min(0) int page,
