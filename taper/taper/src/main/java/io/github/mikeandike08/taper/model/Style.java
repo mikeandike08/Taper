@@ -1,5 +1,6 @@
 package io.github.mikeandike08.taper.model;
 
+import io.github.mikeandike08.taper.constants.StyleConstants;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -12,7 +13,7 @@ public class Style {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique=true, nullable=false, length=1000)
+    @Column(unique=true, nullable=false, length=StyleConstants.STYLE_MAX_CHARACTER_LENGTH)
     private String name; // The name of the style (ex. Fade)
 
     protected Style(){}
