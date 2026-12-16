@@ -61,7 +61,7 @@ public class StyleController {
     )
     @ApiResponse(
         responseCode= "201",
-        description= "Style was created succesfully",
+        description= "Style was created successfully",
         content = @Content(mediaType="application/json", schema= @Schema(implementation=StyleResponse.class))
     )
     @PostMapping(value="/add", consumes=MediaType.APPLICATION_JSON_VALUE)
