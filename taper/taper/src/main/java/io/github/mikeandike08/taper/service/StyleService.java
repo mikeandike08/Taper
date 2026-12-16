@@ -11,6 +11,7 @@ import io.github.mikeandike08.taper.dto.NewStyle;
 import io.github.mikeandike08.taper.dto.StyleInfo;
 import io.github.mikeandike08.taper.dto.StyleResponse;
 import io.github.mikeandike08.taper.exceptions.InvalidParameterException;
+import io.github.mikeandike08.taper.exceptions.StyleAlreadyExistsException;
 import io.github.mikeandike08.taper.model.Style;
 import io.github.mikeandike08.taper.repository.StyleRepository;
 
@@ -55,10 +56,10 @@ public class StyleService {
             throw new InvalidParameterException("Style must not contain a number");
         }
 
-        // Should we check if the style is already in styles in backend or frontend?
-        // Columns are already locked at the database level (unique = true)
-        // But we need to check here as well,
-        // so catch DataIntegrity Exceptions in GlobalExceptionHandler, and throw a 409
+        // Check if the name exists in the db already
+        if (styleRepository.existsByName(name)){
+            throw new StyleAlreadyExistsException("Style already exists");
+        }
 
         // Create a new style
         Style newStyle = new Style(name);

@@ -54,7 +54,6 @@ public class StyleController {
     @Operation(
         summary="Adds a style to the database"
     )
-    @ApiResponse(responseCode = "200", description = "Style added")
     @ApiResponse(
     responseCode = "409",
     description = "Style already exists",

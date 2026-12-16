@@ -97,6 +97,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErrorResponse> handleDuplicate(DataIntegrityViolationException e) {
         return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(ErrorResponse.of("Style already exists", HttpStatus.CONFLICT));
+                .body(ErrorResponse.of("Data already exists", HttpStatus.CONFLICT));
+    }
+
+    // Thrown by StyleService.addStyle when the normalized name is already in the catalog
+    @ExceptionHandler(StyleAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleStyleAlreadyExists(StyleAlreadyExistsException ex) {
+        return ErrorResponse.of(ex.getMessage(), HttpStatus.CONFLICT);
     }
 }

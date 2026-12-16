@@ -13,6 +13,9 @@ import io.github.mikeandike08.taper.model.Style;
 public interface StyleRepository extends JpaRepository<Style, Long>{
     List<Style> findByNameIn(Collection<String> names);
 
+    // See if a name exists
+    boolean existsByName(String name);
+
     // This query finds any styles that has a barber linked to it and returns its count.
     // Allows us to build a list of how many people are using a certain style.
     @Query(
