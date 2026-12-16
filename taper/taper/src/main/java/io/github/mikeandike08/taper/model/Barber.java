@@ -3,11 +3,14 @@ import java.util.HashSet;
 import java.util.Set;
 
 import io.github.mikeandike08.taper.dto.AddressDTO;
-import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import org.hibernate.annotations.BatchSize;
 
 @Entity 
 public class Barber {
@@ -29,8 +32,14 @@ public class Barber {
     private long id; // Decide whether to get ID from postgres, or generate one ourselves.
 
     // The styles the barber is experienced in
-    @ElementCollection
-    private Set<String> styles = new HashSet<>();
+    @ManyToMany
+    @JoinTable(
+        name = "barber_styles",
+        joinColumns = @JoinColumn(name = "barber_id"),
+        inverseJoinColumns = @JoinColumn(name = "style_id")
+    )
+    @BatchSize(size = 50)
+    private Set<Style> styles = new HashSet<>();
 
     protected Barber() {
     }
@@ -66,11 +75,11 @@ public class Barber {
         this.phoneNumber = phoneNumber;
     }
 
-    public void setStyles(Set<String> newStyles){
+    public void setStyles(Set<Style> newStyles){
         this.styles = new HashSet<>(newStyles);
     }
 
-    public void addStyle(String style){
+    public void addStyle(Style style){
         // adds one style at a time
         this.styles.add(style);
     }
@@ -112,7 +121,7 @@ public class Barber {
         return this.id;
     }
 
-    public Set<String> getStyles(){
+    public Set<Style> getStyles(){
         return Set.copyOf(styles);
     }
 

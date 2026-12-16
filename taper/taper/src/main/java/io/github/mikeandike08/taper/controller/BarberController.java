@@ -1,6 +1,7 @@
 package io.github.mikeandike08.taper.controller;
 import java.util.List;
 
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -10,10 +11,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.github.mikeandike08.taper.dto.BarberSummary;
 import io.github.mikeandike08.taper.dto.ListResponse;
+import io.github.mikeandike08.taper.exceptions.ResourceNotFoundException;
 import io.github.mikeandike08.taper.model.Barber;
 import io.github.mikeandike08.taper.model.PageResult;
+import io.github.mikeandike08.taper.repository.BarberSpecification;
 import io.github.mikeandike08.taper.service.BarberService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 
@@ -27,22 +31,28 @@ public class BarberController {
     }
 
     /**
-     * Gets a list of all barbers
+     * Gets a list of all barbers, can add additional filters by adding styles if needed. (case-insensitive)
      * @param page @defaultValue = 0
      * @param size @defaultValue = 10
+     * @param style List<String>. The list of styles you'd like to filter
      * @return A ListResponse object containing a list of barbers, with the key "items"
      */
     @Operation(
         summary="Gets a list of all barbers",
         description = "Returns barbers sorted by id ascending."
     )
+    
     @GetMapping
     public ListResponse<BarberSummary> getAllBarbers(
         @RequestParam(defaultValue = "0") @Min(0) int page,
-        @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size){
+        @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size,
+        @Parameter(description = "Filter by style. Returns barbers with ANY of the given styles. "
+        + "Case-insensitive. Repeat the param (?style=fade&style=curly) or use a comma list (?style=fade,curly).") 
+        @RequestParam(required = false) List<String> style){
 
         // Get our list of barbers
-        PageResult<Barber> barbers = barberService.getBarbers(page, size);
+        Specification<Barber> spec = Specification.where(BarberSpecification.hasStyles(style));
+        PageResult<Barber> barbers = barberService.getBarbers(page, size, spec);
 
         // Convert to our BarberSummary DTO
         // Takes all Barbers and turn them all into BarberSummary objects,

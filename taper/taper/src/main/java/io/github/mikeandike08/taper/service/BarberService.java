@@ -3,6 +3,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import io.github.mikeandike08.taper.exceptions.InvalidParameterException;
@@ -19,7 +20,13 @@ public class BarberService {
         this.barberRepository = barberRepository;
     }
 
-    public PageResult<Barber> getBarbers(int page, int size){
+    /**
+     * Returns all barbers, optionally filter by style
+     * @param page (int) @default value = 0
+     * @param size (int) @default value = 10
+     * @param spec (Specification<Barber>) A Predicate for Barber 
+     */
+    public PageResult<Barber> getBarbers(int page, int size, Specification<Barber> spec){
         // Validate the parameters
         if (page < 0)
             throw new InvalidParameterException("Page must be greater than 0");
@@ -27,11 +34,13 @@ public class BarberService {
             throw new InvalidParameterException("Size must be greater than 0");
         
         // Filter the list
-        // TODO: Implement filtering logic here
        
         // Calculate the offset
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.ASC, "id"));
-        Page<Barber> result = barberRepository.findAll(pageable);
+
+        // Passing in spec filters by Styles, if there are no styles (styles = null) then it will return all barbers
+        // Also filters by ANY not ALL.
+        Page<Barber> result = barberRepository.findAll(spec, pageable);
 
         // Return a sublist of the filtered list, with the total
         return new PageResult<>(result.getContent(), result.getTotalElements());

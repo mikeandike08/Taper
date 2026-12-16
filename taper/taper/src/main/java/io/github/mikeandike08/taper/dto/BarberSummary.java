@@ -1,7 +1,9 @@
 package io.github.mikeandike08.taper.dto;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import io.github.mikeandike08.taper.model.Barber;
+import io.github.mikeandike08.taper.model.Style;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record BarberSummary(
@@ -31,7 +33,7 @@ public record BarberSummary(
             barber.getShopName(),
             barber.getAddress(),
             barber.getBio(),
-            List.copyOf(barber.getStyles()),
+            List.copyOf(barber.getStyles().stream().map(Style::getName).collect(Collectors.toSet())),
             barber.getProfileImageUrl()
         );
     }
