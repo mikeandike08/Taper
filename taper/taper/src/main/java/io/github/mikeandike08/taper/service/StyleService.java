@@ -57,7 +57,7 @@ public class StyleService {
         if (containsNumber(name)) {
             throw new InvalidParameterException("Style must not contain a number");
         }
-        if (name.length() >= MAX_CHAR_LENGTH) {
+        if (name.length() > MAX_CHAR_LENGTH) {
             throw new InvalidParameterException("Style name exceeds the " + MAX_CHAR_LENGTH + " character limit");
         }
 
