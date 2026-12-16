@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import io.github.mikeandike08.taper.dto.ListResponse;
 import io.github.mikeandike08.taper.dto.NewStyle;
 import io.github.mikeandike08.taper.dto.StyleInfo;
+import io.github.mikeandike08.taper.dto.StyleResponse;
 import io.github.mikeandike08.taper.exceptions.InvalidParameterException;
 import io.github.mikeandike08.taper.model.Style;
 import io.github.mikeandike08.taper.repository.StyleRepository;
@@ -45,7 +46,7 @@ public class StyleService {
     /**
      * Add styles to the database, if it already exists, throw a 409
      */
-    public void addStyle(NewStyle style){
+    public StyleResponse addStyle(NewStyle style){
         if (style.name().isEmpty()){
             throw new InvalidParameterException("Style must contain a name");
         }
@@ -71,6 +72,8 @@ public class StyleService {
 
         // Add it to our database
         styleRepository.save(newStyle);
+
+        return new StyleResponse(name);
     }
 
     /**

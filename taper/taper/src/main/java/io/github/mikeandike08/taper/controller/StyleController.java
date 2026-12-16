@@ -1,4 +1,5 @@
 package io.github.mikeandike08.taper.controller;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import io.github.mikeandike08.taper.dto.ListResponse;
 import io.github.mikeandike08.taper.dto.NewStyle;
 import io.github.mikeandike08.taper.dto.StyleInfo;
+import io.github.mikeandike08.taper.dto.StyleResponse;
 import io.github.mikeandike08.taper.exceptions.ErrorResponse;
 import io.github.mikeandike08.taper.service.StyleService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -50,7 +52,7 @@ public class StyleController {
 
     // We will want to validate this later on, so nobody that doesnt have access can just add a style.
     @Operation(
-        summary="Adds a style to the database, "
+        summary="Adds a style to the database"
     )
     @ApiResponse(responseCode = "200", description = "Style added")
     @ApiResponse(
@@ -58,9 +60,14 @@ public class StyleController {
     description = "Style already exists",
     content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
     )
+    @ApiResponse(
+        responseCode= "201",
+        description= "Style was created succesfully",
+        content = @Content(mediaType="application/json", schema= @Schema(implementation=StyleResponse.class))
+    )
     @PostMapping(value="/add", consumes=MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Void> addStyle(@Valid @RequestBody  NewStyle style) {
-        styleService.addStyle(style);
-        return ResponseEntity.ok().build();
+    public ResponseEntity<StyleResponse> addStyle(@Valid @RequestBody  NewStyle style) {
+        StyleResponse savedName = styleService.addStyle(style);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedName);
     }
 }

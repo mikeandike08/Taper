@@ -41,12 +41,13 @@ public class BarberController {
         summary="Gets a list of all barbers",
         description = "Returns barbers sorted by id ascending."
     )
-    @Parameter(description = "Filter by style. Returns barbers with ANY of the given styles. "
-        + "Case-insensitive. Repeat the param (?style=fade&style=curly) or use a comma list (?style=fade,curly).")
+    
     @GetMapping
     public ListResponse<BarberSummary> getAllBarbers(
         @RequestParam(defaultValue = "0") @Min(0) int page,
         @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size,
+        @Parameter(description = "Filter by style. Returns barbers with ANY of the given styles. "
+        + "Case-insensitive. Repeat the param (?style=fade&style=curly) or use a comma list (?style=fade,curly).") 
         @RequestParam(required = false) List<String> style){
 
         // Get our list of barbers
