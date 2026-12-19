@@ -4,30 +4,37 @@ import java.util.List;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import io.github.mikeandike08.taper.dto.BarberSummary;
+import io.github.mikeandike08.taper.dto.Coordinates;
 import io.github.mikeandike08.taper.dto.ListResponse;
 import io.github.mikeandike08.taper.exceptions.ResourceNotFoundException;
+import io.github.mikeandike08.taper.exceptions.InvalidParameterException;
 import io.github.mikeandike08.taper.model.Barber;
 import io.github.mikeandike08.taper.model.PageResult;
 import io.github.mikeandike08.taper.repository.BarberSpecification;
 import io.github.mikeandike08.taper.service.BarberService;
+import io.github.mikeandike08.taper.service.GeoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 
+
 @RestController
 @RequestMapping(value="/barbers", produces=MediaType.APPLICATION_JSON_VALUE) 
 public class BarberController {
     private final BarberService barberService;
+    private final GeoService geoService;
 
-    public BarberController(BarberService barberService){
+    public BarberController(BarberService barberService, GeoService geoService){
         this.barberService = barberService;
+        this.geoService = geoService;
     }
 
     /**
@@ -48,7 +55,27 @@ public class BarberController {
         @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size,
         @Parameter(description = "Filter by style. Returns barbers with ANY of the given styles. "
         + "Case-insensitive. Repeat the param (?style=fade&style=curly) or use a comma list (?style=fade,curly).") 
-        @RequestParam(required = false) List<String> style){
+        @RequestParam(required = false) List<String> style,
+        @Parameter(description = "Filter by coordinates. Must pass in both Latitude and Longitude (?lat=0&lng=21). Cannot be used along with zipcode") 
+        @RequestParam(required = false) @ModelAttribute Coordinates coordInfo,
+        @Parameter(description="Filter by zipcode. Cannot be used along with coordinates.") 
+        @RequestParam(required = false) String zipCode,
+        @RequestParam(required = false) String countryCode,
+        @RequestParam(required = false) int radius){
+
+
+        // If we were passed a zipcode, and do NOT have coordinates, convert zipcode -> lat, long
+
+        if (!zipCode.isEmpty() && coordInfo != null) {
+            throw new InvalidParameterException("Zip code and Coordinates cannot both be populated.");
+        }
+
+        if (!zipCode.isEmpty()){
+            // Get our coordinates
+            Coordinates coordinate = geoService.getCoordinates(zipCode, countryCode);
+        }
+
+        //TODO: Do our search by coordinate
 
         // Get our list of barbers
         Specification<Barber> spec = Specification.where(BarberSpecification.hasStyles(style));

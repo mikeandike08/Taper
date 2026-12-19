@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import io.github.mikeandike08.taper.exceptions.GeoServiceUnavailableException;
+import io.github.mikeandike08.taper.exceptions.ZipNotFoundException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -105,5 +107,19 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.CONFLICT)
     public ErrorResponse handleStyleAlreadyExists(StyleAlreadyExistsException ex) {
         return ErrorResponse.of(ex.getMessage(), HttpStatus.CONFLICT);
+    }
+
+    // Thrown by GeoService.getCoordinates when the OpenStreet API is not available
+    @ExceptionHandler(GeoServiceUnavailableException.class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    public ErrorResponse handleServiceUnavailable(GeoServiceUnavailableException ex) {
+        log.error("Geo Service Unavailable: ", ex);
+        return ErrorResponse.of(ex.getMessage(), HttpStatus.SERVICE_UNAVAILABLE);
+    }
+
+    @ExceptionHandler(ZipNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleZipNotFound(ZipNotFoundException ex) {
+        return ErrorResponse.of(ex.getMessage(), HttpStatus.NOT_FOUND);
     }
 }
